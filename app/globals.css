@@ -1,0 +1,1505 @@
+/* ============================================================================
+   Caldas Reporta — sistema de diseño (rediseño visual)
+   Marca: teal bosque (montañas del Eje Cafetero). Superficies cálidas verdosas,
+   tarjetas con elevación suave, botones táctiles redondeados, tipografía Manrope.
+   El semáforo de ESTADO (rojo/ámbar/verde) y la escala de PRIORIDAD (violeta/rosa/
+   azul/gris) provienen del código (statusColor / PriorityBadge) y no se alteran.
+   ============================================================================ */
+:root {
+  /* Superficies */
+  --bg: #f3f6f2;
+  --surface: #ffffff;
+  --surface-2: #eaf0ea;
+  --surface-sunken: #e4ebe4;
+
+  /* Tinta */
+  --ink: #14231d;
+  --ink-soft: #566b60;
+  --ink-faint: #8a988f;
+
+  /* Marca */
+  --brand: #0f766e;
+  --brand-strong: #0b5750;
+  --brand-tint: #d8ede8;
+  --brand-ink: #0a3f39;
+  /* Degradado de marca para la banda superior (señal premium, con profundidad). */
+  --brand-grad: linear-gradient(135deg, #0f766e 0%, #0b5750 55%, #0a4a44 100%);
+
+  /* WhatsApp (reconocible) */
+  --wa: #16a34a;
+  --wa-strong: #12833c;
+
+  /* Bordes */
+  --border: #dfe6df;
+  --border-strong: #ccd6cc;
+
+  /* Semáforo de estado (coincide con statusColor) */
+  --danger: #dc2626;
+  --warn: #f59e0b;
+  --ok: #16a34a;
+
+  /* Radios */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* Elevación */
+  --shadow-xs: 0 1px 2px rgba(20, 35, 29, 0.06);
+  --shadow-sm: 0 1px 2px rgba(20, 35, 29, 0.06), 0 2px 6px rgba(20, 35, 29, 0.06);
+  --shadow-md: 0 6px 16px rgba(20, 35, 29, 0.1), 0 2px 6px rgba(20, 35, 29, 0.06);
+  --shadow-sheet: 0 -10px 34px rgba(12, 40, 34, 0.2);
+
+  /* Tipografía */
+  --font-sans:
+    var(--font-manrope), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display:
+    var(--font-space), var(--font-manrope), system-ui, sans-serif;
+
+  /* Ritmo */
+  --pad: 0.875rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--bg);
+  /* Profundidad sutil: dos velos radiales muy tenues (teal arriba, cálido abajo) que
+     dan dimensión al lienzo sin ruido. `fixed` para que no se desplace con el scroll. */
+  background-image:
+    radial-gradient(
+      120% 60% at 50% -10%,
+      rgba(15, 118, 110, 0.1) 0%,
+      rgba(15, 118, 110, 0) 60%
+    ),
+    radial-gradient(
+      90% 50% at 100% 100%,
+      rgba(217, 175, 110, 0.06) 0%,
+      rgba(217, 175, 110, 0) 55%
+    );
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Foco visible y consistente (accesibilidad). */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Banner permanente "servicio no oficial" (FR-027): franja discreta, no alarmante. */
+.disclaimer-banner {
+  background: #fbf3e6;
+  color: #8a5a17;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 0.4rem 0.75rem;
+  text-align: center;
+  border-bottom: 1px solid #f0e2c9;
+  letter-spacing: 0.01em;
+}
+
+/* ===== Formulario de creación /crear (rediseño) ===== */
+.crear-page {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 0 2rem;
+}
+
+/* El formulario y la pantalla de éxito flotan como TARJETA sobre el lienzo. */
+.report-form,
+.report-success {
+  max-width: 34rem;
+  margin: 0.5rem auto 0;
+  padding: 1.1rem 1.15rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.report-form label {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  margin-top: 0.65rem;
+}
+
+.report-form select,
+.report-form textarea,
+.report-form input[type="text"],
+.report-form input[type="tel"] {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.report-form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  cursor: pointer;
+}
+
+.report-form textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+.report-form select:focus,
+.report-form textarea:focus,
+.report-form input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-tint);
+}
+
+.report-form input::placeholder,
+.report-form textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+/* CTA principal de envío. */
+.report-form button {
+  margin-top: 1.25rem;
+  padding: 0.85rem;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand);
+  border: none;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.report-form button:hover:not(:disabled) {
+  background: var(--brand-strong);
+}
+
+.report-form button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.report-form button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.report-form-error,
+.location-picker-warning {
+  color: #b3261e;
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: #fdeceb;
+  border: 1px solid #f3c9c6;
+  border-radius: var(--r-sm);
+  padding: 0.55rem 0.7rem;
+  margin: 0.35rem 0 0;
+}
+
+.report-form-note {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  margin: 0.15rem 0 0.25rem;
+}
+
+.detail-panel-author {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.detail-panel-author-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.detail-panel-author-note {
+  color: var(--ink-faint);
+  font-size: 0.8125rem;
+}
+
+.photo-input input[type="file"] {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  margin-top: 0.15rem;
+}
+
+/* Botón "Elegir archivos" del input file. */
+.photo-input input[type="file"]::file-selector-button {
+  margin-right: 0.6rem;
+  padding: 0.45rem 0.8rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--brand-ink);
+  background: var(--brand-tint);
+  border: none;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+
+.photo-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.photo-previews img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+}
+
+/* Selector de ubicación. */
+.location-picker {
+  margin-top: 0.35rem;
+}
+
+.location-picker-hint {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  margin: 0.15rem 0 0.4rem;
+}
+
+.location-picker-coords {
+  font-size: 0.8125rem;
+  color: var(--brand-ink);
+  font-weight: 600;
+  margin: 0.4rem 0 0;
+}
+
+/* El contenedor del mapa necesita una altura explícita para Leaflet. */
+.location-picker-map {
+  height: 18rem;
+  width: 100%;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.location-picker-loading {
+  background: var(--surface-sunken);
+}
+
+/* Pin simple por CSS para el selector de ubicación. */
+.cr-pin-dot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: #dc2626;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Panel de Caldas Reporta (002) — rediseño ===== */
+.panel {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.75rem 0.875rem 2rem;
+  /* El contenedor del panel nunca desborda horizontalmente. */
+  overflow-x: hidden;
+}
+
+/* Resumen de conteos: stat tiles con color semántico (el color dice de qué es el
+   número), rejilla 2x2 en móvil. */
+.summary-counts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+  margin-bottom: 0.875rem;
+}
+
+.summary-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 0.95rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Barra de acento superior: el color codifica el significado del conteo. */
+.summary-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--ink-faint);
+}
+
+.summary-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+/* Color por significado del conteo (los data-testid ya existen en el componente). */
+[data-testid="summary-activos"] .summary-value {
+  color: var(--brand);
+}
+[data-testid="summary-activos"]::before {
+  background: var(--brand);
+}
+[data-testid="summary-abiertos"]::before {
+  background: var(--warn);
+}
+[data-testid="summary-cerrados"] .summary-value {
+  color: var(--ink-soft);
+}
+.summary-card-critical {
+  background: #fdf1f1;
+  border-color: #f4cccc;
+}
+.summary-card-critical::before {
+  background: var(--danger);
+}
+.summary-card-critical .summary-value {
+  color: var(--danger);
+}
+
+/* Buscador con ícono (lupa via SVG data URI, sin cambiar el DOM). */
+.search-bar {
+  margin-bottom: 0.75rem;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.7rem 0.9rem 0.7rem 2.4rem;
+  font-size: 1rem;
+  color: var(--ink);
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23566b60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.75rem center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-bar input::placeholder {
+  color: var(--ink-faint);
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-tint);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Filtros: rejilla 2x2 en móvil (360px). */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+  margin-bottom: 0.875rem;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  /* Evita que una opción larga estire su columna del grid. */
+  min-width: 0;
+}
+
+.filter-field select {
+  /* Ancho uniforme: cada select llena su celda (columnas de igual fracción). */
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 2rem 0.55rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background-color: var(--surface);
+  /* Flecha custom (chevron via SVG), oculta la nativa. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: var(--shadow-sm);
+  /* El texto largo de una opción no debe desbordar el ancho del control. */
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.filter-field select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-tint);
+}
+
+/* Lista de casos. */
+.case-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.case-item {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0.8rem 0.9rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.case-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.case-item:active {
+  transform: translateY(0);
+}
+
+.case-item-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.case-item-category {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  margin: 0.1rem 0 0;
+  color: var(--ink);
+}
+
+.case-item-desc {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.case-item-meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+.case-item-author {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.case-list-empty {
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  font-weight: 500;
+}
+
+/* Indicador de PRIORIDAD: chip tintado (fondo derivado del acento inline con
+   color-mix), distinto del semáforo de estado (relleno rojo/amarillo/verde). El
+   color/borderColor los fija el componente en línea; aquí solo se refina la forma. */
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, currentColor 12%, white);
+}
+
+.priority-badge-marks {
+  font-size: 0.6rem;
+  letter-spacing: -1px;
+  opacity: 0.85;
+}
+
+.detail-panel-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* App bar del home = ELEMENTO FIRMA: banda teal a sangre completa con degradado y una
+   trama topográfica sutil (curvas de nivel = montañas de Caldas). El contenido se centra
+   a 40rem con padding-inline calculado (sin markup extra). */
+.home-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.15rem max(0.95rem, calc((100% - 40rem) / 2)) 1.85rem;
+  background: var(--brand-grad);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Curvas de nivel topográficas (SVG inline), muy tenues, a la derecha de la banda. */
+.home-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='200' viewBox='0 0 420 200' fill='none' stroke='%23ffffff' stroke-width='1.2'%3E%3Cpath d='M-20 150 C 80 110 150 175 250 130 S 400 90 460 140'/%3E%3Cpath d='M-20 172 C 80 132 150 197 250 152 S 400 112 460 162'/%3E%3Cpath d='M-20 128 C 80 88 150 153 250 108 S 400 68 460 118'/%3E%3Cpath d='M-20 106 C 80 66 150 131 250 86 S 400 46 460 96'/%3E%3Cpath d='M-20 84 C 80 44 150 109 250 64 S 400 24 460 74'/%3E%3C/svg%3E");
+  background-position: right -20px bottom -10px;
+  background-repeat: no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.home-header h1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  color: #fff;
+}
+
+/* Marca de ubicación (pin) antes del wordmark: ata la identidad al mapa. */
+.home-header h1::before {
+  content: "";
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  background-color: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* Micro-tagline decorativa bajo el wordmark. */
+.home-header h1::after {
+  content: "Reportes de la comunidad";
+  position: absolute;
+  left: max(0.95rem, calc((100% - 40rem) / 2));
+  bottom: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Acciones a la derecha de la banda: nav de estadísticas + crear. */
+.home-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+}
+
+/* Enlace a /estadisticas: botón fantasma (frosted) sobre la banda teal. */
+.home-stats-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--r-pill);
+  transition: background 0.15s ease;
+}
+
+.home-stats-link:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.home-create-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: #fff;
+  color: var(--brand-strong);
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  box-shadow: 0 4px 12px rgba(8, 46, 41, 0.28);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.home-create-link::before {
+  content: "＋";
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.home-create-link:hover {
+  box-shadow: 0 6px 16px rgba(8, 46, 41, 0.34);
+}
+
+.home-create-link:active {
+  transform: scale(0.97);
+}
+
+/* Widget flotante "viendo ahora": píldora glassy discreta, esquina inferior izquierda,
+   con punto "en vivo" pulsante. Queda por debajo del panel de detalle (z 1100). */
+.active-visitors {
+  position: fixed;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 900;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.active-visitors-dot {
+  position: relative;
+  top: 1px;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+  animation: av-pulse 2s ease-out infinite;
+}
+
+.active-visitors-count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes av-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
+}
+
+.map-view {
+  position: relative;
+}
+
+/* Altura del mapa en el panel continuo: fija y moderada para que la LISTA de abajo
+   siga siendo accesible con scroll a 360px. */
+.map-view-map {
+  height: 20rem;
+  width: 100%;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 0.875rem;
+  /* Recorta las tiles de Leaflet (que se posicionan más allá del viewport del mapa)
+     para que no generen scroll horizontal en la página a 360px. */
+  overflow: hidden;
+}
+
+.map-view-loading {
+  background: var(--surface-sunken);
+}
+
+/* Pin circular por estado (rojo/amarillo/verde). */
+.cr-report-dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.status-badge {
+  display: inline-block;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--r-pill);
+}
+
+/* Panel de detalle: hoja inferior en móvil. */
+/* Hoja inferior anclada al VIEWPORT (`fixed`), no al documento/ancestro: así se ve
+   completa y bien posicionada tanto en vista Lista como sobre el mapa (Leaflet usa
+   `transform` en sus panes, pero el mapa es un hermano, no un ancestro del panel). El
+   z-index queda por encima de los controles de Leaflet (hasta ~1000). */
+.detail-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  background: var(--surface);
+  border-top-left-radius: var(--r-lg);
+  border-top-right-radius: var(--r-lg);
+  box-shadow: 0 -6px 28px rgba(20, 35, 29, 0.28);
+  padding: 1.25rem 1rem 1.5rem;
+  max-height: 85vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Asa visual de la hoja inferior. */
+.detail-panel::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2.25rem;
+  height: 0.25rem;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
+}
+
+.detail-panel-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  border-radius: var(--r-pill);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.detail-panel-close:hover {
+  background: var(--surface-sunken);
+}
+
+.detail-panel-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.detail-panel-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.detail-panel-photos img {
+  width: 6rem;
+  height: 6rem;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+}
+
+.detail-panel-meta {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.detail-panel-help {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.detail-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.detail-panel-btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 0.85rem;
+  border: none;
+  border-radius: var(--r-md);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.detail-panel-btn:active {
+  transform: scale(0.98);
+}
+
+.detail-panel-help-btn {
+  background: var(--brand-tint);
+  color: var(--brand-ink);
+}
+
+.detail-panel-help-btn:hover {
+  filter: brightness(0.97);
+}
+
+.detail-panel-whatsapp-btn {
+  background: var(--wa);
+  color: #fff;
+}
+
+.detail-panel-whatsapp-btn:hover {
+  filter: brightness(0.95);
+}
+
+.detail-panel-note {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+/* Alta de marca "Voy en camino": nombre + mensaje libres. */
+.help-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+  padding: 0.875rem;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+}
+
+.help-form label {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.help-form input,
+.help-form textarea {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.help-form input:focus,
+.help-form textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-tint);
+}
+
+.help-form-note {
+  color: var(--ink-faint);
+  font-size: 0.75rem;
+  margin: 0.15rem 0 0.25rem;
+}
+
+/* Hilo de "voy en camino". */
+.help-thread {
+  list-style: none;
+  padding: 0.75rem 0 0;
+  margin: 0.75rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.help-thread-item {
+  font-size: 0.875rem;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.4rem;
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--brand-tint);
+}
+
+.help-thread-author {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.help-thread-message {
+  color: var(--ink-soft);
+}
+
+/* Acción de moderación discreta (US7). */
+.detail-panel-spam-btn {
+  margin-top: 0.875rem;
+  background: transparent;
+  border: none;
+  color: var(--ink-faint);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.detail-panel-spam-btn:hover {
+  color: var(--danger);
+}
+
+/* Vista de gestión por token (US4). */
+.gestion-page {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Header de /crear con flecha de volver al panel. */
+.crear-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0.25rem;
+}
+
+.crear-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--brand);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-xs);
+  flex: 0 0 auto;
+  transition: background 0.15s ease;
+}
+
+.crear-back:hover {
+  background: var(--brand-tint);
+}
+
+.crear-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Pantalla de éxito: tarjeta con acento de marca; enlace + PIN destacados una vez. */
+.report-success {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+
+.report-success h2 {
+  font-family: var(--font-display);
+  margin: 0 0 0.5rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--brand-ink);
+}
+
+.report-success a {
+  color: var(--brand);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.report-success [data-testid="pin"] {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  padding: 0.2rem 0.7rem;
+  margin-left: 0.25rem;
+}
+
+.resolve-box {
+  margin-top: 1rem;
+}
+
+.resolve-btn {
+  padding: 0.8rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--ok);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.resolve-btn:hover {
+  filter: brightness(0.95);
+}
+
+.resolve-btn:active {
+  transform: scale(0.98);
+}
+
+.resolve-error {
+  color: var(--danger);
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+/* ===== Página /estadisticas ===== */
+.stats-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-bottom: 2.5rem;
+}
+
+.stats-body {
+  padding: 0 0.95rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.stats-intro {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  margin: 0.25rem 0 1.1rem;
+}
+
+/* Dos cifras de titular (total histórico + últimos 7 días). */
+.stats-headline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.4rem;
+}
+
+.stats-headline-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1rem;
+  background: var(--brand-grad);
+  color: #fff;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.stats-headline-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-headline-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.stats-section {
+  margin-bottom: 1.5rem;
+}
+
+.stats-section-title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 0.7rem;
+}
+
+.stats-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stats-row-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-row-bar {
+  height: 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.stats-row-fill {
+  display: block;
+  height: 100%;
+  min-width: 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--brand);
+}
+
+.stats-row-count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+/* ===== Aviso "nombre no verificado": ícono + tooltip (lista, detalle, hilo) ===== */
+.unverified-note {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-left: 0.28rem;
+  cursor: help;
+  outline: none;
+}
+
+.unverified-note-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  color: var(--ink-faint);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.unverified-note:hover .unverified-note-icon,
+.unverified-note:focus .unverified-note-icon {
+  color: var(--brand);
+  border-color: var(--brand);
+  background: var(--brand-tint);
+}
+
+/* Burbuja del tooltip: oculta por defecto, visible en hover/focus (tap en móvil). */
+.unverified-note-tip {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(0.15rem);
+  z-index: 1200;
+  width: max-content;
+  max-width: 12rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.3;
+  text-align: center;
+  color: #fff;
+  background: var(--ink);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Flechita del tooltip. */
+.unverified-note-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--ink);
+}
+
+.unverified-note:hover .unverified-note-tip,
+.unverified-note:focus .unverified-note-tip,
+.unverified-note:focus-within .unverified-note-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== Desbloqueo por PIN en el panel de detalle ===== */
+.detail-panel-unlock {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.detail-panel-unlock-toggle {
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0;
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
+}
+
+.detail-panel-unlock-toggle:hover {
+  color: var(--brand-strong);
+}
+
+.unlock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.unlock-form label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.unlock-form-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.unlock-form input {
+  flex: 0 0 6.5rem;
+  width: 6.5rem;
+  padding: 0.55rem 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-align: center;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.unlock-form input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-tint);
+}
+
+.unlock-form-btn {
+  flex: 1 1 auto;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand);
+  border: none;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.unlock-form-btn:hover:not(:disabled) {
+  background: var(--brand-strong);
+}
+
+.unlock-form-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.unlock-form-error {
+  margin: 0.1rem 0 0;
+  color: var(--danger);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}

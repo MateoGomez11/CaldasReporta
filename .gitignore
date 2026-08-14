@@ -1,0 +1,46 @@
+# Dependencias
+node_modules/
+
+# Build de Next.js
+.next/
+out/
+build/
+dist/
+
+# Pruebas
+coverage/
+playwright-report/
+test-results/
+
+# Entorno (nunca comitear secretos; .env.example SÍ se versiona)
+.env
+.env.local
+.env.*.local
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+dane/
+
+# --- Tooling local de agentes de IA / MCP (reproducible; no va al repo público) ---
+.mcp.json
+.claude/
+.agents/
+.specify/
+skills-lock.json
+
+# --- Cachés de build adicionales ---
+.swc/
+
+# --- Vercel CLI (aparece al enlazar el proyecto) ---
+.vercel/
