@@ -31,6 +31,7 @@ Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
 dane/
+video/
 
 # --- Tooling local de agentes de IA / MCP (reproducible; no va al repo público) ---
 .mcp.json
@@ -44,3 +45,5 @@ skills-lock.json
 
 # --- Vercel CLI (aparece al enlazar el proyecto) ---
 .vercel/
+.vercel
+.env*

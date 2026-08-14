@@ -50,6 +50,9 @@ mapa centrado en Manizales; abrir un caso muestra su detalle (incluido el hilo d
    centrado en Manizales (no encuadrando todo el departamento).
 4. **Given** un caso en la lista, **When** el visitante lo toca, **Then** se abre el panel de detalle
    con categoría, prioridad, estado, descripción, fotos, tiempo, contador y el hilo de "voy en camino".
+5. **Given** un caso en un municipio alejado de Manizales (p. ej. Belalcázar), **When** el visitante lo
+   selecciona desde la lista o desde su marcador, **Then** el mapa se desplaza y centra
+   automáticamente en la ubicación de ese caso.
 
 ---
 
@@ -199,6 +202,11 @@ verificado) en lista/detalle y permite encontrarlo buscando "Ana"; crear sin nom
   activos (refleja el conjunto que el visitante está viendo).
 - **FR-016**: Todo el texto, incluidos rótulos de prioridad, filtros, conteos y estados vacíos, DEBE
   estar en español (Colombia).
+- **FR-017**: Al **seleccionar un caso** (desde la lista o desde su marcador en el mapa), el **mapa
+  DEBE centrarse automáticamente** en la ubicación de ese caso, aunque quede fuera del encuadre inicial
+  de Manizales (p. ej. un reporte en Belalcázar). *(Amendment D: el mapa del panel es navegable
+  libremente — FR-011 solo fija el encuadre inicial — así que seleccionar un caso lejano requiere este
+  desplazamiento automático para que el visitante vea dónde queda.)*
 
 ### Key Entities *(include if feature involves data)*
 
@@ -230,6 +238,8 @@ verificado) en lista/detalle y permite encontrarlo buscando "Ana"; crear sin nom
   reportes `archivado`/`oculto_spam` ni `resuelto` con más de 48h, ni columnas sensibles (cero fugas).
 - **SC-008**: El mapa del panel abre **centrado en Manizales** en el 100% de las cargas iniciales, sin
   importar el tamaño de pantalla.
+- **SC-009**: Al seleccionar cualquier caso (lista o marcador), el mapa queda centrado en su ubicación
+  en el 100% de las selecciones, incluso si el caso está fuera del encuadre inicial de Manizales.
 
 ## Assumptions
 

@@ -5,6 +5,7 @@ import { useMapEvents } from "react-leaflet";
 import type { LatLngBounds } from "leaflet";
 import { LeafletBase } from "@/components/map/LeafletBase";
 import { ReportMarkers } from "./ReportMarkers";
+import { FlyToSelected } from "./FlyToSelected";
 import { DetailPanel } from "./DetailPanel";
 import type { PublicReport } from "@/lib/reports/types";
 
@@ -13,7 +14,9 @@ import type { PublicReport } from "@/lib/reports/types";
 //    y re-consulta por bounding box con debounce al mover; gestiona su propio detalle.
 //  - CONTROLLED (panel 002): con `reports` + `onSelect` → pinta los reportes que le
 //    pasa el padre (PanelScreen), sin auto-fetch ni bbox, y delega la selección/detalle
-//    al padre. Acepta `center`/`zoom` (Manizales) además de `bounds`.
+//    al padre. Acepta `center`/`zoom` (Manizales) además de `bounds`. Con `selected`
+//    (el caso activo, de la lista o de un marcador), FlyToSelected centra el mapa ahí
+//    aunque quede fuera del encuadre inicial (p. ej. un reporte en Belalcázar).
 
 const DEBOUNCE_MS = 400;
 
@@ -40,6 +43,8 @@ interface MapViewProps {
   // Modo controlado (panel): si se proveen, el mapa no se auto-consulta.
   reports?: PublicReport[];
   onSelect?: (report: PublicReport) => void;
+  // Caso actualmente seleccionado (lista o marcador): el mapa se centra en él.
+  selected?: PublicReport | null;
 }
 
 export default function MapView({
@@ -49,14 +54,16 @@ export default function MapView({
   zoom,
   reports: reportsProp,
   onSelect: onSelectProp,
+  selected: selectedProp,
 }: MapViewProps) {
   const controlled = reportsProp !== undefined;
 
   const [selfReports, setSelfReports] = useState<PublicReport[]>([]);
-  const [selected, setSelected] = useState<PublicReport | null>(null);
+  const [selfSelected, setSelected] = useState<PublicReport | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const reports = controlled ? reportsProp! : selfReports;
+  const selected = controlled ? (selectedProp ?? null) : selfSelected;
 
   const fetchReports = useCallback(
     async (b?: LatLngBounds) => {
@@ -121,6 +128,7 @@ export default function MapView({
       >
         {!controlled && <MapEvents onBoundsChange={handleBoundsChange} />}
         <ReportMarkers reports={reports} onSelect={handleSelect} />
+        <FlyToSelected report={selected} />
       </LeafletBase>
       {!controlled && selected && (
         <DetailPanel

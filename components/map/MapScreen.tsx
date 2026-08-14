@@ -7,7 +7,7 @@ import type { PublicReport } from "@/lib/reports/types";
 // en el cliente. `ssr: false` no se permite en server components, por eso este wrapper
 // "use client" existe entre los server components (app/page.tsx) y MapView. Reenvía los
 // props tanto del modo uncontrolled (bounds) como del controlado del panel
-// (center/zoom/reports/onSelect).
+// (center/zoom/reports/onSelect/selected).
 const MapView = dynamic(() => import("./MapView"), {
   ssr: false,
   loading: () => <div className="map-view-map map-view-loading" />,
@@ -20,6 +20,7 @@ interface MapScreenProps {
   zoom?: number;
   reports?: PublicReport[];
   onSelect?: (report: PublicReport) => void;
+  selected?: PublicReport | null;
 }
 
 export function MapScreen({
@@ -29,6 +30,7 @@ export function MapScreen({
   zoom,
   reports,
   onSelect,
+  selected,
 }: MapScreenProps) {
   return (
     <MapView
@@ -38,6 +40,7 @@ export function MapScreen({
       zoom={zoom}
       reports={reports}
       onSelect={onSelect}
+      selected={selected}
     />
   );
 }

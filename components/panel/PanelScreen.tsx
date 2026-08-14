@@ -171,6 +171,7 @@ export function PanelScreen({
         zoom={MANIZALES_ZOOM}
         reports={sortedReports}
         onSelect={handleSelect}
+        selected={selected}
       />
 
       <CaseList reports={sortedReports} onSelect={handleSelect} />
