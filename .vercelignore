@@ -1,0 +1,17 @@
+# Vercel construye en su infraestructura: no subas dependencias, artefactos ni tooling
+# local. (Los despliegues por Git ya usan solo lo versionado; esto protege además a los
+# despliegues por CLI `vercel`.)
+node_modules
+.next
+.swc
+.git
+.agents
+.claude
+.specify
+.mcp.json
+skills-lock.json
+coverage
+playwright-report
+test-results
+dane
+tsconfig.tsbuildinfo
