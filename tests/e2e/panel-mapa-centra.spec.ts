@@ -3,6 +3,8 @@ import { test, expect, type Page } from "@playwright/test";
 // E2E (FR-017 / SC-008, amendment D): al seleccionar un caso lejos del encuadre
 // inicial (Manizales), el mapa DEBE centrarse automáticamente en su ubicación —
 // antes se quedaba quieto y el visitante no veía dónde quedaba el caso.
+// También FR-018 / SC-010 (amendment E): el detalle no debe tapar el mapa por
+// completo — ambos deben quedar visibles a la vez.
 
 const PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
@@ -25,6 +27,26 @@ const REPORT = {
   created_at: new Date(Date.now() - 3600_000).toISOString(),
   resolved_at: null,
 };
+
+// Casos de relleno: un panel real casi siempre tiene varios casos (la lista da
+// espacio de scroll de sobra). Con un solo caso la página es tan corta que el
+// navegador no alcanza a hacer scroll lo suficiente para llevar el mapa arriba del
+// todo (límite físico del documento, no un bug de la función) — de ahí el relleno,
+// usado solo en el test de FR-018 (ver más abajo).
+const PADDING_REPORTS = Array.from({ length: 6 }, (_, i) => ({
+  id: `relleno-${i}`,
+  category: "ayuda_comunitaria_otros" as const,
+  description: `Caso de relleno ${i} para dar alto de scroll a la lista`,
+  author_name: null,
+  photo_urls: [],
+  lat: 5.07,
+  lng: -75.51,
+  municipio: "MANIZALES",
+  status: "resuelto",
+  help_count: 0,
+  created_at: new Date(Date.now() - 7200_000).toISOString(),
+  resolved_at: new Date(Date.now() - 3600_000).toISOString(),
+}));
 
 test.beforeEach(async ({ page }) => {
   await page.route(/\.(png|jpg|jpeg|webp)(\?|$)/i, (r) =>
@@ -90,5 +112,36 @@ test("seleccionar el caso desde la LISTA centra el mapa en su ubicación", async
     const mapCenter = center(map);
     expect(Math.abs(dotCenter.x - mapCenter.x)).toBeLessThan(20);
     expect(Math.abs(dotCenter.y - mapCenter.y)).toBeLessThan(20);
+  }).toPass({ timeout: 8000 });
+});
+
+test("seleccionar un caso deja el mapa Y el detalle visibles a la vez (FR-018)", async ({
+  page,
+}) => {
+  // Lista con casos de relleno (ver comentario junto a PADDING_REPORTS): sobreescribe
+  // la ruta del beforeEach para que la página tenga alto de sobra para el scroll.
+  await page.route(/\/api\/reports(\?|$)/, (r) =>
+    r.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({ reports: [REPORT, ...PADDING_REPORTS] }),
+    }),
+  );
+  await page.goto("/");
+  await page.getByTestId("case-item").first().click();
+
+  const panel = page.getByRole("dialog", { name: "Detalle del reporte" });
+  await expect(panel).toBeVisible();
+
+  // El scroll-into-view y la apertura de la hoja son animados: reintenta hasta que
+  // el mapa tenga una franja visible por encima del panel de detalle (no tapado por
+  // completo, como pasaba con la hoja de 85vh antes del amendment E).
+  await expect(async () => {
+    const map = await mapBox(page);
+    const panelBox = await panel.boundingBox();
+    if (!panelBox) throw new Error("panel de detalle no encontrado");
+
+    const visibleMapBottom = Math.min(map.y + map.height, panelBox.y);
+    const visibleMapHeight = visibleMapBottom - map.y;
+    expect(visibleMapHeight).toBeGreaterThan(100);
   }).toPass({ timeout: 8000 });
 });

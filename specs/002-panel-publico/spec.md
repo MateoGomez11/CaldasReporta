@@ -53,6 +53,9 @@ mapa centrado en Manizales; abrir un caso muestra su detalle (incluido el hilo d
 5. **Given** un caso en un municipio alejado de Manizales (p. ej. Belalcázar), **When** el visitante lo
    selecciona desde la lista o desde su marcador, **Then** el mapa se desplaza y centra
    automáticamente en la ubicación de ese caso.
+6. **Given** el panel de detalle abierto tras seleccionar un caso, **When** el visitante mira la
+   pantalla, **Then** una porción del mapa sigue visible por encima del panel (no queda tapado por
+   completo).
 
 ---
 
@@ -207,6 +210,12 @@ verificado) en lista/detalle y permite encontrarlo buscando "Ana"; crear sin nom
   de Manizales (p. ej. un reporte en Belalcázar). *(Amendment D: el mapa del panel es navegable
   libremente — FR-011 solo fija el encuadre inicial — así que seleccionar un caso lejano requiere este
   desplazamiento automático para que el visitante vea dónde queda.)*
+- **FR-018**: Al **seleccionar un caso**, el panel de detalle (hoja inferior) DEBE dejar una porción
+  del **mapa visible** por encima suyo, en vez de cubrir toda la pantalla; el visitante puede ver dónde
+  queda el caso y su detalle al mismo tiempo, sin perder el detalle completo (con scroll interno si no
+  cabe). *(Amendment E: la hoja de detalle bajó su alto máximo de 85vh a 60vh y la selección hace
+  scroll para llevar el mapa arriba del viewport, para que ambos —mapa y detalle— queden visibles a la
+  vez en móvil.)*
 
 ### Key Entities *(include if feature involves data)*
 
@@ -240,6 +249,8 @@ verificado) en lista/detalle y permite encontrarlo buscando "Ana"; crear sin nom
   importar el tamaño de pantalla.
 - **SC-009**: Al seleccionar cualquier caso (lista o marcador), el mapa queda centrado en su ubicación
   en el 100% de las selecciones, incluso si el caso está fuera del encuadre inicial de Manizales.
+- **SC-010**: Con el panel de detalle abierto (cualquier caso, a 360px de ancho), el mapa mantiene
+  área visible por encima de la hoja de detalle en el 100% de las selecciones.
 
 ## Assumptions
 

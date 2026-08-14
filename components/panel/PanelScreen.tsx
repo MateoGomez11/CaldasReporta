@@ -39,6 +39,7 @@ export function PanelScreen({
   const [selected, setSelected] = useState<PublicReport | null>(null);
   const [q, setQ] = useState("");
   const [filters, setFilters] = useState<PanelFilters>(EMPTY_FILTERS);
+  const mapSectionRef = useRef<HTMLDivElement>(null);
 
   // Query string común (búsqueda + filtros) para lista y conteos.
   const queryString = useMemo(() => {
@@ -130,6 +131,11 @@ export function PanelScreen({
 
   const handleSelect = useCallback((report: PublicReport) => {
     setSelected(report);
+    // Lleva el mapa arriba del viewport (amendment E): la hoja de detalle es más baja
+    // que antes (60vh) precisamente para dejarle sitio; si el caso se eligió desde la
+    // LISTA, el mapa puede estar fuera de vista, así que hay que traerlo. Si ya se
+    // eligió desde un marcador del mapa, es esencialmente un no-op (ya está a la vista).
+    mapSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
   const handleFilterChange = useCallback((patch: Partial<PanelFilters>) => {
@@ -164,15 +170,18 @@ export function PanelScreen({
         municipios={municipios}
       />
 
-      {/* Layout continuo: mapa arriba, lista debajo; ambos con los mismos reportes. */}
-      <MapScreen
-        tilesUrl={tilesUrl}
-        center={MANIZALES_CENTER}
-        zoom={MANIZALES_ZOOM}
-        reports={sortedReports}
-        onSelect={handleSelect}
-        selected={selected}
-      />
+      {/* Layout continuo: mapa arriba, lista debajo; ambos con los mismos reportes.
+          mapSectionRef ancla el scrollIntoView de handleSelect (amendment E). */}
+      <div ref={mapSectionRef}>
+        <MapScreen
+          tilesUrl={tilesUrl}
+          center={MANIZALES_CENTER}
+          zoom={MANIZALES_ZOOM}
+          reports={sortedReports}
+          onSelect={handleSelect}
+          selected={selected}
+        />
+      </div>
 
       <CaseList reports={sortedReports} onSelect={handleSelect} />
 

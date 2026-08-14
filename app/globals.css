@@ -851,6 +851,17 @@ img {
   background: var(--surface-sunken);
 }
 
+/* Placeholder de LeafletBase (segunda etapa de carga, dentro de MapView, mientras
+   LeafletMap se descarga como chunk aparte): sin esta altura colapsa a 0 entre las
+   dos etapas de `dynamic()` anidadas, lo que rompía el scroll-into-view al
+   seleccionar un caso (amendment E) si el mapa aún no había terminado de cargar. */
+.leaflet-base-loading {
+  height: 20rem;
+  background: var(--surface-sunken);
+  border-radius: var(--r-md);
+  margin-bottom: 0.875rem;
+}
+
 /* Pin circular por estado (rojo/amarillo/verde). */
 .cr-report-dot {
   display: block;
@@ -876,7 +887,11 @@ img {
 /* Hoja inferior anclada al VIEWPORT (`fixed`), no al documento/ancestro: así se ve
    completa y bien posicionada tanto en vista Lista como sobre el mapa (Leaflet usa
    `transform` en sus panes, pero el mapa es un hermano, no un ancestro del panel). El
-   z-index queda por encima de los controles de Leaflet (hasta ~1000). */
+   z-index queda por encima de los controles de Leaflet (hasta ~1000).
+   `max-height: 60vh` (antes 85vh, amendment E): deja una franja libre arriba del
+   viewport para que el mapa (llevado a la vista por PanelScreen al seleccionar un
+   caso) se siga viendo mientras el detalle está abierto. El contenido del detalle
+   sigue completo gracias al scroll interno (`overflow-y: auto`). */
 .detail-panel {
   position: fixed;
   left: 0;
@@ -888,7 +903,7 @@ img {
   border-top-right-radius: var(--r-lg);
   box-shadow: 0 -6px 28px rgba(20, 35, 29, 0.28);
   padding: 1.25rem 1rem 1.5rem;
-  max-height: 85vh;
+  max-height: 60vh;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
