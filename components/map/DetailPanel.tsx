@@ -46,6 +46,12 @@ export function DetailPanel({
   const [unlockBusy, setUnlockBusy] = useState(false);
   const [unlockError, setUnlockError] = useState<string | null>(null);
 
+  // Visor de foto ampliada (lightbox): al tocar una miniatura se abre a pantalla
+  // completa; se cierra con la ✕, el fondo o Escape.
+  const [lightbox, setLightbox] = useState<{ url: string; alt: string } | null>(
+    null,
+  );
+
   const canHelp = report.status === "pendiente" || report.status === "en_camino";
   const reportId = report.id;
 
@@ -68,8 +74,19 @@ export function DetailPanel({
     setUnlockOpen(false);
     setPin("");
     setUnlockError(null);
+    setLightbox(null);
     loadThread();
   }, [loadThread]);
+
+  // Cerrar el visor de foto con Escape mientras esté abierto.
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightbox]);
 
   async function handleToggleHelp() {
     setBusy(true);
@@ -168,8 +185,18 @@ export function DetailPanel({
       {report.photo_urls.length > 0 && (
         <div className="detail-panel-photos">
           {report.photo_urls.map((url, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={url} src={url} alt={`Foto ${i + 1} del reporte`} />
+            <button
+              key={url}
+              type="button"
+              className="detail-panel-photo-btn"
+              onClick={() =>
+                setLightbox({ url, alt: `Foto ${i + 1} del reporte` })
+              }
+              aria-label={`Ampliar foto ${i + 1}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={url} alt={`Foto ${i + 1} del reporte`} />
+            </button>
           ))}
         </div>
       )}
@@ -336,6 +363,35 @@ export function DetailPanel({
           </form>
         )}
       </div>
+
+      {/* Visor de foto ampliada. Cubre todo (por encima del panel); cerrar con la ✕,
+          tocando el fondo o con Escape. El clic sobre la imagen no cierra. */}
+      {lightbox && (
+        <div
+          className="photo-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Foto ampliada"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            className="photo-lightbox-close"
+            onClick={() => setLightbox(null)}
+            aria-label="Cerrar foto"
+            autoFocus
+          >
+            ×
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="photo-lightbox-img"
+            src={lightbox.url}
+            alt={lightbox.alt}
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </aside>
   );
 }
