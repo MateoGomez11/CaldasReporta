@@ -59,4 +59,4 @@ npx playwright test # E2E (mobile-360)
 
 ## Licencia
 
-Pendiente de definir por el autor.
+[MIT](LICENSE) © Mateo Gomez
