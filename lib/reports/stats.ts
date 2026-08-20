@@ -5,8 +5,7 @@ import { strings } from "@/lib/i18n/es-CO";
 // Estadísticas EXACTAS del panel (/estadisticas). Todos los números provienen
 // directamente de la tabla `reports` con conteos `head: true` (sin traer filas → sin el
 // tope de 1000 de PostgREST → totales exactos). No se aplica ningún ajuste: estos datos
-// reflejan la base de datos tal cual (a diferencia del widget "viendo ahora", único con
-// realce). Se ejecuta en servidor con el cliente service role.
+// reflejan la base de datos tal cual. Se ejecuta en servidor con el cliente service role.
 
 const STATUS_ORDER: ReportStatus[] = [
   "pendiente",
